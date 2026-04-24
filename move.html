@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Move</title>
+    <style type="text/css">
+        #container {
+            position: relative;
+            border: 1px solid black;
+            height: 300px;
+            width: 300px;
+        }
+
+        #box {
+            position: absolute;
+            height: 30px;
+            width: 30px;
+            border: 1px solid blue;
+            background-color: blue;
+            transition:  1s;
+        }
+
+        table td{
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div id="box" style="top: 0px; left: 0px;">&nbsp;</div>
+   
+        <tbody>
+            <tr> </div>
+    <table>
+                <td>&nbsp;</td>
+                <td><button id="btnUp">Up</button></td>
+                <td>&nbsp;</td>
+            </tr>
+            <tr>
+                <td><button id="btnLeft">Left</button></td>
+                <td>&nbsp;</td>
+                <td><button id="btnRight">Right</button></td>
+            </tr>
+            <tr>
+                <td>&nbsp;</td>
+                <td><button id="btnDown">Down</button></td>
+                <td>&nbsp;</td>
+            </tr>
+        </tbody>
+    </table>
+    <script>
+        let btnUp = document.querySelector("#btnUp");
+        let btnDown = document.querySelector("#btnDown");
+        let btnLeft = document.querySelector("#btnLeft");
+        let btnRight = document.querySelector("#btnRight");
+        let box = document.querySelector("#box");
+
+        const moveUnit = 100;
+
+        btnUp.addEventListener('click', () => {
+            let curTop = parseInt(box.style.top);
+            let newTop = curTop - moveUnit;
+
+            if(newTop < 0) {
+                newTop = 0;
+            }
+
+            box.style.top = newTop + 'px';
+        });
+
+        btnDown.addEventListener('click', () => {
+            let curTop = parseInt(box.style.top);
+            let newTop = curTop + moveUnit;
+            if(newTop>270)
+        {
+            newTop=270;
+        }
+            box.style.top = newTop + 'px';
+            
+        });
+
+
+        btnLeft.addEventListener('click', () => {
+            let curLeft = parseInt(box.style.left);
+            let newLeft = curLeft - moveUnit;
+
+            if(newLeft < 0) {
+                newLeft = 0;
+            }
+            
+
+            box.style.left = newLeft + 'px';
+        });
+
+
+        btnRight.addEventListener('click', () => {
+            let curLeft = parseInt(box.style.left);
+            let newLeft = curLeft + moveUnit;
+            if(newLeft>270)
+        {
+            newLeft=270;
+        }
+            box.style.left = newLeft + 'px';
+            
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Registration</title>
+
+<style>
+.error {
+    color: red;
+    font-size: 14px;
+    margin-left: 10px;
+}
+</style>
+
+</head>
+<body>
+
+<form name="registration" id="regForm">
+    <h1>Registration:</h1>
+
+    <fieldset>
+        <legend>User Information</legend>
+
+        <label>First Name:</label>
+        <input type="text" id="reg_first_name" name="first_name" />
+        <span class="error" id="fname_error"></span><br /><br />
+
+        <label>Last Name:</label>
+        <input type="text" id="reg_last_name" name="last_name" />
+        <span class="error" id="lname_error"></span><br /><br />
+
+        <label>Gender:</label><br />
+        <input type="radio" name="gender" value="Male" /> Male
+        <input type="radio" name="gender" value="Female" /> Female
+        <span class="error" id="gender_error"></span>
+    </fieldset>
+
+    <br />
+
+
+    <fieldset>
+        <legend>Authentication Details</legend>
+
+        <label>Email:</label>
+        <input type="email" id="reg_email" name="email" />
+        <span class="error" id="email_error"></span><br /><br />
+
+        <label>Password:</label>
+        <input type="password" id="reg_password" name="password" />
+        <span class="error" id="pass_error"></span><br /><br />
+
+        <label>Confirm Password:</label>
+        <input type="password" id="reg_confirm_password" name="confirm_password" />
+        <span class="error" id="cpass_error"></span>
+    </fieldset>
+
+    <br />
+
+  
+    <fieldset>
+        <legend>Hobbies</legend>
+
+        <input type="checkbox" name="hobbies[]" value="Arts and Craft" /> Arts and Craft<br />
+        <input type="checkbox" name="hobbies[]" value="Sports and Fitness" /> Sports and Fitness<br />
+        <input type="checkbox" name="hobbies[]" value="Traveling and Exploration" /> Traveling<br />
+        <input type="checkbox" name="hobbies[]" value="Singing and Music" /> Music<br />
+        <input type="checkbox" name="hobbies[]" value="Cooking and Baking" /> Cooking<br />
+
+        <span class="error" id="hobby_error"></span>
+    </fieldset>
+
+    <br /><br />
+
+    <button type="submit">Register</button>
+    <button type="reset">Clear</button>
+</form>
+
+<script>
+let form = document.getElementById("regForm");
+
+form.addEventListener("submit", function(e) {
+
+    let valid = true;
+
+    let fname = document.getElementById("reg_first_name");
+    let lname = document.getElementById("reg_last_name");
+    let email = document.getElementById("reg_email");
+    let pass = document.getElementById("reg_password");
+    let cpass = document.getElementById("reg_confirm_password");
+
+   
+    document.querySelectorAll(".error").forEach(el => el.innerText = "");
+
+
+    if (fname.value.trim() === "") {
+        document.getElementById("fname_error").innerText = "First Name required";
+        valid = false;
+    }
+
+
+    if (lname.value.trim() === "") {
+        document.getElementById("lname_error").innerText = "Last Name required";
+        valid = false;
+    }
+
+
+    if (!document.querySelector('input[name="gender"]:checked')) {
+        document.getElementById("gender_error").innerText = "Select gender";
+        valid = false;
+    }
+
+  
+    if (email.value.trim() === "") {
+        document.getElementById("email_error").innerText = "Email required";
+        valid = false;
+    }
+
+
+    if (pass.value.trim() === "") {
+        document.getElementById("pass_error").innerText = "Password required";
+        valid = false;
+    }
+
+   
+    if (cpass.value.trim() === "") {
+        document.getElementById("cpass_error").innerText = "Confirm password required";
+        valid = false;
+    }
+
+   
+    if (pass.value !== cpass.value && cpass.value !== "") {
+        document.getElementById("cpass_error").innerText = "Password not match";
+        valid = false;
+    }
+
+   
+    if (!document.querySelector('input[name="hobbies[]"]:checked')) {
+        document.getElementById("hobby_error").innerText = "Select at least one hobby";
+        valid = false;
+    }
+
+    if (!valid) {
+        e.preventDefault();
+    }
+});
+
+
+
+document.querySelectorAll("input").forEach(input => {
+    input.addEventListener("input", function() {
+
+        if (this.id === "reg_first_name") {
+            document.getElementById("fname_error").innerText = "";
+        }
+
+        if (this.id === "reg_last_name") {
+            document.getElementById("lname_error").innerText = "";
+        }
+
+        if (this.id === "reg_email") {
+            document.getElementById("email_error").innerText = "";
+        }
+
+        if (this.id === "reg_password") {
+            document.getElementById("pass_error").innerText = "";
+        }
+
+        if (this.id === "reg_confirm_password") {
+            document.getElementById("cpass_error").innerText = "";
+        }
+    });
+});
+
+
+document.querySelectorAll('input[name="gender"]').forEach(r => {
+    r.addEventListener("change", () => {
+        document.getElementById("gender_error").innerText = "";
+    });
+});
+
+
+document.querySelectorAll('input[name="hobbies[]"]').forEach(c => {
+    c.addEventListener("change", () => {
+        document.getElementById("hobby_error").innerText = "";
+    });
+});
+</script>
+
+</body>
+</html>
